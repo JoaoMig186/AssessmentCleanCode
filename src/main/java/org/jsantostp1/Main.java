@@ -1,5 +1,8 @@
 package org.jsantostp1;
 
+import org.jsantostp1.apresentation.GeradorEtiqueta;
+import org.jsantostp1.apresentation.GeradorEtiquetaCompleta;
+import org.jsantostp1.apresentation.GeradorEtiquetaSimples;
 import org.jsantostp1.domain.frete.*;
 import org.jsantostp1.domain.model.Entrega;
 import org.jsantostp1.domain.model.Pedido;
@@ -16,18 +19,21 @@ public class Main {
         Pedido pedido2 = new Pedido("Maria Souza", entrega2);
         Pedido pedido3 = new Pedido("Carlos Lima", entrega3);
 
-        System.out.println(GeradorEtiqueta.gerarEtiqueta(pedido1));
+        GeradorEtiqueta geradorSimples = new GeradorEtiquetaSimples();
+        GeradorEtiqueta geradorCompleto = new GeradorEtiquetaCompleta();
+
+        System.out.println(geradorSimples.gerarEtiqueta(pedido1));
         System.out.println("--------------");
-        System.out.println(GeradorEtiqueta.gerarEtiqueta(pedido2));
+        System.out.println(geradorSimples.gerarEtiqueta(pedido2));
         System.out.println("--------------");
-        System.out.println(GeradorEtiqueta.gerarEtiqueta(pedido3));
+        System.out.println(geradorSimples.gerarEtiqueta(pedido3));
         System.out.println("--------------");
 
         FreteStrategy freteComDesconto = new FreteComPromocao(new FreteExpresso(), new DescontoPorPeso());
 
-        Entrega entregaPromo = new Entrega("Rua das Laranjeiras, 101", 15, freteComDesconto);
+        Entrega entregaPromo = new Entrega("Rua das Laranjeiras, 101", 11, freteComDesconto);
         Pedido pedidoPromo = new Pedido("Lucas Amaral", entregaPromo);
 
-        System.out.println(GeradorEtiqueta.gerarEtiqueta(pedidoPromo));
+        System.out.println(geradorCompleto.gerarEtiqueta(pedidoPromo));
     }
 }
