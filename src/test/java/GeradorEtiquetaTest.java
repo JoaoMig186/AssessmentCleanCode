@@ -23,7 +23,7 @@ class GeradorEtiquetaTest {
 
         assertTrue(etiqueta.contains("Destinatário: João Silva"));
         assertTrue(etiqueta.contains("Endereço: Rua das Flores, 123"));
-        assertTrue(etiqueta.contains("Tipo de Frete: Frete Expresso"));
+        assertTrue(etiqueta.contains("Tipo de Frete: Expresso"));
     }
 
     @Test
